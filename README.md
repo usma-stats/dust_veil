@@ -1,0 +1,36 @@
+# Operation Dust Veil
+
+This repository holds the data for the MA206 course project. You are the intelligence officer of a task force, and you have two
+drone sweeps over an enemy brigade, flown two days apart, and the imagery cell's table of what it saw. Your commander has three
+questions about that brigade. You answer them with the statistics from this course and brief what you found.
+
+Start with [`brief.md`](brief.md). It gives the situation, the three questions, the tasks and what to hand in.
+
+## Your data pack
+
+There are ten data packs, `pack_01` to `pack_10`. Your instructor tells you which one is yours. Every pack poses the same problem,
+but each has its own enemy brigade on its own ground, so the numbers in one pack do not match the numbers in another.
+
+A pack holds:
+
+| File | What it is |
+|---|---|
+| `PACK.txt` | The pack sheet: the pack number, where the ground is from, the grid zone, local time and the times of the two sweeps |
+| `sightings.csv` | The imagery cell's sighting table, one row per report |
+| `frames.csv` | One row per frame: when it was taken, from how high, and the grid of its center |
+| `imagery/` | The 24 frames. `IMG-101` to `IMG-112` are sweep 1 (8 December) and `IMG-201` to `IMG-212` are sweep 2 (10 December). Each frame has an overview with its named areas of interest and a zoom of every position the table reports. The files named `_zoom_` are the same zooms at full size for the frames that show infantry squads. |
+| `sittemp/` | The S2 section's two situation templates, one for each day |
+
+The two CSV files are enough to do every task. The imagery lets you check a report you doubt and recover what the table missed.
+
+To get your pack, download its zip file from the [Releases](../../releases) page. The files are also here in the folders above
+if you would rather browse them or clone the repository, which is about 1.5 GB.
+
+## What is real and what is not
+
+The imagery is synthetic. It was rendered for this course, and every frame says so in its banner. The scenario, the units and the
+place names are invented. The roof numbers on the vehicles are a device of the scenario and do not show how any army marks its
+vehicles. The enemy is organized along the lines of ATP 7-100.3, so you can look up every unit and vehicle role there.
+
+Only the ground is real: the elevation is USGS 3DEP lidar and the surface is USDA NAIP aerial imagery of U.S. Army training
+areas, both in the public domain. Each pack's sheet names its ground.
