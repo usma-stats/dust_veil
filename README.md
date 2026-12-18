@@ -8,8 +8,14 @@ Start with [`brief.md`](brief.md). It gives the situation, the three questions, 
 
 ## Your data pack
 
-There are ten data packs, `pack_01` to `pack_10`. Your instructor tells you which one is yours. Every pack poses the same problem,
-but each has its own enemy brigade on its own ground, so the numbers in one pack do not match the numbers in another.
+There are ten data packs. Your instructor tells you which one is yours. Every pack poses the same problem, but each has its own
+enemy brigade on its own ground, so the numbers in one pack do not match the numbers in another.
+
+Click your pack to download it. Each one is a single zip file of about 140 MB that holds the pack and a copy of the brief.
+
+| Pack | Ground | Download |
+|---|---|---|
+| 1 | Mojave Desert, California, on and around Fort Irwin | [dust_veil_pack_01.zip](https://github.com/usma-stats/dust_veil/releases/download/v1/dust_veil_pack_01.zip) |
 
 A pack holds:
 
@@ -23,8 +29,7 @@ A pack holds:
 
 The two CSV files are enough to do every task. The imagery lets you check a report you doubt and recover what the table missed.
 
-To get your pack, download its zip file from the [Releases](../../releases) page. The files are also here in the folders above
-if you would rather browse them or clone the repository, which is about 1.5 GB.
+The same files are in the folders of this repository, if you would rather browse them there.
 
 ## What is real and what is not
 
