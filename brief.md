@@ -47,7 +47,7 @@ You have 24 drone frames, one enemy company or battery in each, the imagery cell
 
 **Imagery.** Each frame is an oblique drone photograph with an overview of the whole unit and, under it, a zoom chip of every position the table reports. Vehicles stand 100 to 250 m apart in a platoon on 8 December, so the overview is taken from up to a kilometer above and a vehicle is small in it. The overlay gives the frame number, date-time group, the grid of the frame center, drone altitude, look direction and a north arrow. The grid is written the way a military grid reference (MGRS) is, for example CTR 11S CB 31255 42723: 11S is the grid zone, CB is the 100 km square of the Calder grid, and the two groups of digits are center_e and center_n in frames.csv.
 
-On the overview each group of vehicles standing together is boxed as a named area of interest (NAI). NAIs are numbered by frame, so NAI 105-2 is the second box in IMG-105. A letter beside each vehicle names its zoom chip, and the chip carries the same label, for example NAI 105-2 F. Where a company stands by platoons, each platoon has a box. A company scattered in a hide is boxed in threes, and a battery in two halves of three guns. The commander's vehicle, the support vehicles and the command post are boxed with the platoon they stand in, or apart.
+Each frame covers one named area of interest (NAI), the position of one company or battery, and the NAI has the frame's number: NAI 105 is the ground in IMG-105. Inside it the imagery cell has boxed each group of vehicles standing together and numbered the boxes, so NAI 105-2 is the second box in NAI 105. A box is the cell's own grouping and can hold a single vehicle. A letter beside each vehicle names its zoom chip, and the chip carries the same label, for example NAI 105-2 F. Where a company stands by platoons, each platoon has a box. A company scattered in a hide is boxed in threes, and a battery in two halves of three guns. The commander's vehicle, the support vehicles and the command post are boxed with the platoon they stand in, or apart.
 
 Roof numbers can be read only in the zoom chips. On 8 December a dug-in vehicle sits in a shallow pit with a crescent berm around its front. In the sweep 2 frames of the six mechanized companies, the infantry squads are out of their vehicles and can be counted in the zoom chips. In every other frame the squads are mounted or the unit has none: a soldier or two on foot beside a vehicle there is its crew, the figures around a command post are its staff, and the table gives none of them a dismount count. In those frames each IFV's chip also comes as its own full-size image, for example IMG-201_zoom_A.jpg.
 
@@ -68,7 +68,7 @@ Roof numbers can be read only in the zoom chips. On 8 December a dug-in vehicle 
 | --- | --- |
 | report_id | Report number |
 | image_id | Frame the vehicle was seen in |
-| nai | The NAI box the report lies in, e.g. NAI 105-2 |
+| nai | The box the report lies in, e.g. NAI 105-2, the second box in NAI 105. For a whole company or battery, group by image_id: each frame is one NAI |
 | dtg | Date-time group of that frame |
 | reported_type | ZTZ-96A, ZBD-04A, PLZ-07, SX2190, EQ2058, or UNKNOWN ARMOR |
 | bumper_read | Roof number as read; blank when unreadable |
@@ -102,7 +102,7 @@ A p-value is not the probability that a course of action is true. For each of yo
 
 Before any test, turn the raw collection into two clean tables: one row per vehicle with its spacing, distance behind COPPER, dug-in status and dismounts, and one row per frame with its unit, formation, strength and support.
 
-1. **Count by NAI.** Count the reports of combat vehicles in each NAI, UNKNOWN ARMOR included. A platoon has 3 combat vehicles, so expect 3 in a box. In a tank or mechanized company expect 4 where the commander (01) stands with a platoon and 1 where he stands apart. A battery's two boxes hold 3 guns each. On 8 December every platoon was whole. List the boxes that do not fit and say what could explain each one. Count again after step 2 and report what the cleaning settled.
+1. **Count by NAI.** Count the reports of combat vehicles in each box, UNKNOWN ARMOR included. A platoon has 3 combat vehicles, so expect 3 in a box. In a tank or mechanized company expect 4 where the commander (01) stands with a platoon and 1 where he stands apart. A battery's two boxes hold 3 guns each. On 8 December every platoon was whole. List the boxes that do not fit and say what could explain each one. Count again after step 2 and report what the cleaning settled.
 2. **Clean the sighting table.** Find and fix the problems below. Rules applied to the table are enough, and a frame will settle any report you still doubt:
    - duplicate reports of one vehicle (same frame, a few meters apart);
    - roof numbers that do not fit the unit in that frame, which are usually misreads;
