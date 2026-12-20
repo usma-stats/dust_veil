@@ -16,6 +16,15 @@ Click your pack to download it. Each one is a single zip file of about 140 MB th
 | Pack | Ground | Download |
 |---|---|---|
 | 1 | Mojave Desert, California, on and around Fort Irwin | [dust_veil_pack_01.zip](https://github.com/usma-stats/dust_veil/releases/download/v1/dust_veil_pack_01.zip) |
+| 2 | Fort Irwin | [dust_veil_pack_02.zip](https://github.com/usma-stats/dust_veil/releases/download/v1/dust_veil_pack_02.zip) |
+| 3 | Fort Bliss | [dust_veil_pack_03.zip](https://github.com/usma-stats/dust_veil/releases/download/v1/dust_veil_pack_03.zip) |
+| 4 | Yuma Proving Ground | [dust_veil_pack_04.zip](https://github.com/usma-stats/dust_veil/releases/download/v1/dust_veil_pack_04.zip) |
+| 5 | White Sands Missile Range | [dust_veil_pack_05.zip](https://github.com/usma-stats/dust_veil/releases/download/v1/dust_veil_pack_05.zip) |
+| 6 | Fort Irwin | [dust_veil_pack_06.zip](https://github.com/usma-stats/dust_veil/releases/download/v1/dust_veil_pack_06.zip) |
+| 7 | Pinon Canyon Maneuver Site | [dust_veil_pack_07.zip](https://github.com/usma-stats/dust_veil/releases/download/v1/dust_veil_pack_07.zip) |
+| 8 | Orchard Combat Training Center | [dust_veil_pack_08.zip](https://github.com/usma-stats/dust_veil/releases/download/v1/dust_veil_pack_08.zip) |
+| 9 | Yakima Training Center | [dust_veil_pack_09.zip](https://github.com/usma-stats/dust_veil/releases/download/v1/dust_veil_pack_09.zip) |
+| 10 | Fort Huachuca | [dust_veil_pack_10.zip](https://github.com/usma-stats/dust_veil/releases/download/v1/dust_veil_pack_10.zip) |
 
 A pack holds:
 
