@@ -1,0 +1,12 @@
+Operation Dust Veil, data pack 10
+
+Ground: Fort Huachuca
+The company frames stand on real ground: elevation from USGS 3DEP lidar and aerial imagery from USDA NAIP.
+Grid zone in the frame headers: 12R
+Local time: Zulu minus 7 hours
+Sweep 1 (IMG-101 to IMG-112): 8 December, 1847Z to 1954Z
+Sweep 2 (IMG-201 to IMG-212): 10 December, 1950Z to 2052Z
+
+Where two frames stand on the same piece of ground, one of them shows it turned or mirrored.
+
+The scenario, the units and every place name in the brief are fictional. Only the ground is real.
