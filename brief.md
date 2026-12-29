@@ -76,7 +76,7 @@ Roof numbers can be read only in the zoom chips. On 8 December a dug-in vehicle 
 | confidence | HIGH, MEDIUM or LOW, the analyst's own rating |
 | dug_in | YES when the vehicle sits in a dug position behind a berm, NO otherwise |
 | dismounts | Soldiers on foot counted beside a ZBD-04A, each assigned to the nearest IFV; sweep 2 only, blank otherwise |
-| dismounts_qc | Quality control: a second analyst's careful recount of the same squad, done for about a third of the squads; blank otherwise |
+| dismounts_qc | Quality control: a second analyst's careful recount of the same squad, done for about a third of the squads; blank otherwise. The squads were chosen by lining them up by first count and taking every third one from a random start, not because their counts looked wrong. |
 
 Combat vehicles are the ZTZ-96A, ZBD-04A and PLZ-07. The SX2190 cargo truck and the EQ2058 light utility vehicle do not count toward a unit's strength. A ZBD-04A has a crew of 3 and carries an infantry squad of 7 dismounts ([source](https://www.weaponsystems.net/system/398-ZBD04A)).
 
@@ -115,7 +115,7 @@ Before any test, turn the raw collection into two clean tables: one row per vehi
 5. **Spacing.** For every combat vehicle, compute the distance to its nearest neighbor in the same frame and its own distance behind COPPER, from its northing. Keep one row per vehicle.
 6. **Describe before you test.** Give the mean, standard deviation and range of strength and spacing for each day, and of dismounts per IFV on 10 December. Sketch the enemy deployment on each day from the frame centers.
 
-*[Diagram: the five formations in the frames · schematic, not to scale]*
+![The five formations in the frames: battle position, firing line, coil, herringbone and hide](formations.svg)
 
 On 8 December units face Phase Line COPPER in battle positions and firing lines. On 10 December they sit in coils, herringbones and hides.
 

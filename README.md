@@ -1,17 +1,13 @@
 # Operation Dust Veil
 
-This repository holds the data for the MA206 course project. You are the intelligence officer of a task force, and you have two
-drone sweeps over an enemy brigade, flown two days apart, and the imagery cell's table of what it saw. Your commander has three
-questions about that brigade. You answer them with the statistics from this course and brief what you found.
+**Cadets: download your data pack from the table below. You do not need to open the folders above or save files one at a time.**
 
-Start with [`brief.md`](brief.md). It gives the situation, the three questions, the tasks and what to hand in.
+## Get your data pack
 
-## Your data pack
-
-There are ten data packs. Your instructor tells you which one is yours. Every pack poses the same problem, but each has its own
-enemy brigade on its own ground, so the numbers in one pack do not match the numbers in another.
-
-Click your pack to download it. Each one is a single zip file of about 140 MB that holds the pack and a copy of the brief.
+1. Find your pack number in the table. Your instructor tells you which one is yours.
+2. Click the zip link in that row. The file is 145 to 180 MB.
+3. Right-click the downloaded zip and choose **Extract All**. On a Mac, double-click it.
+4. Open the extracted folder and start with `brief.html`. It gives the situation, the tasks and what to hand in.
 
 | Pack | Ground | Download |
 |---|---|---|
@@ -26,10 +22,25 @@ Click your pack to download it. Each one is a single zip file of about 140 MB th
 | 9 | Yakima Training Center | [dust_veil_pack_09.zip](https://github.com/usma-stats/dust_veil/releases/download/v1/dust_veil_pack_09.zip) |
 | 10 | Fort Huachuca | [dust_veil_pack_10.zip](https://github.com/usma-stats/dust_veil/releases/download/v1/dust_veil_pack_10.zip) |
 
-A pack holds:
+Every pack poses the same problem, but each has its own enemy brigade on its own ground. The numbers in one pack do not match
+the numbers in another, so check that you have the right one.
+
+**Do not use the green Code button.** It downloads all ten packs at once, about 1.6 GB.
+
+**The folders above** hold the same data files, for viewing in the browser. You can ignore them unless your instructor gives you
+R code that reads from them.
+
+## The project
+
+You are the intelligence officer of a task force. You have two drone sweeps over an enemy brigade, flown two days apart, and
+the imagery cell's table of what it saw. Your commander has three questions about that brigade. You answer them with the
+statistics from this course and brief what you found. You can also read the [brief](brief.md) here.
+
+## What is in a pack
 
 | File | What it is |
 |---|---|
+| `brief.html` | The project brief. It opens in any browser. |
 | `PACK.txt` | The pack sheet: the pack number, where the ground is from, the grid zone, local time and the times of the two sweeps |
 | `sightings.csv` | The imagery cell's sighting table, one row per report |
 | `frames.csv` | One row per frame: when it was taken, from how high, and the grid of its center |
@@ -37,8 +48,6 @@ A pack holds:
 | `sittemp/` | The S2 section's two situation templates, one for each day |
 
 The two CSV files are enough to do every task. The imagery lets you check a report you doubt and recover what the table missed.
-
-The same files are in the folders of this repository, if you would rather browse them there.
 
 ## What is real and what is not
 
