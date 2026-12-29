@@ -4,6 +4,7 @@
 
 It holds every file in this folder and a copy of the brief. You do not need to download the files here one at a time.
 
-After the download, right-click the zip and choose Extract All, then work from the extracted folder.
+After the download, right-click the zip and choose **Extract All** (on a Mac, double-click it). Open the extracted folder and
+start with `brief.html`.
 
 [Back to the start page](../README.md)
