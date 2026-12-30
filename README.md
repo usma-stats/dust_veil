@@ -30,14 +30,15 @@ the numbers in another, so check that you have the right one.
 **The folders above** hold the same data files, for viewing in the browser. You can ignore them unless your instructor gives you
 R code that reads from them.
 
-## Get the two starter files
+## Start working
 
-1. The starter files are the same for every pack. Download [eda.qmd](https://github.com/usma-stats/dust_veil/releases/download/v1/eda.qmd) and [project.qmd](https://github.com/usma-stats/dust_veil/releases/download/v1/project.qmd).
-2. Move both into your extracted pack folder, next to `sightings.csv`. They read the tables and pictures from that folder, so they
-   will not run from anywhere else.
-3. Look through the `imagery` folder before you write any code. See how many frames you have from each day and what is in them.
-4. Open `eda.qmd` in RStudio and work through it first. When it is done, open `project.qmd`. It lists what to carry over from your
-   EDA and has a slide for each part of the briefing.
+1. Look through the `imagery` folder before you write any code. See how many frames you have from each day and what is in them.
+2. Open `eda.qmd` in RStudio and work through it first.
+3. Then open `project.qmd`, the slides for your briefing. Each slide says what to paste from your EDA and what is new work.
+
+Keep both files in the extracted pack folder, next to `sightings.csv`. They read the tables and pictures from that folder, so they
+will not run from anywhere else. If you need a blank copy again, download [eda.qmd](https://github.com/usma-stats/dust_veil/releases/download/v1/eda.qmd) or
+[project.qmd](https://github.com/usma-stats/dust_veil/releases/download/v1/project.qmd). They are the same for every pack.
 
 ## The project
 
@@ -50,6 +51,8 @@ statistics from this course and brief what you found. You can also read the [bri
 | File | What it is |
 |---|---|
 | `brief.html` | The project brief. It opens in any browser. |
+| `eda.qmd` | The starter file for your exploratory data analysis |
+| `project.qmd` | The starter file for your briefing slides |
 | `PACK.txt` | The pack sheet: the pack number, where the ground is from, the grid zone, local time and the times of the two sweeps |
 | `sightings.csv` | The imagery cell's sighting table, one row per report |
 | `frames.csv` | One row per frame: when it was taken, from how high, and the grid of its center |

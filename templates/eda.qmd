@@ -29,11 +29,14 @@ df <- sightings %>% left_join(frames %>% select(image_id, sweep), by = "image_id
 
 combat <- c("ZTZ-96A", "ZBD-04A", "PLZ-07", "UNKNOWN ARMOR")
 
-# Distance from each point to its nearest neighbor, in meters. Use it inside one frame at a time.
+# For each vehicle, find the distance in meters to the closest other vehicle.
+# e and n are the eastings and northings (grid_e and grid_n).
+# Use group_by(image_id) first. Each picture is a different unit or a different day, so a vehicle
+# should be compared only with the other vehicles in its own picture.
 nn_dist <- function(e, n) {
-  d <- as.matrix(dist(cbind(e, n)))
-  diag(d) <- Inf
-  apply(d, 1, min)
+  d <- as.matrix(dist(cbind(e, n)))   # distance between every pair of vehicles
+  diag(d) <- Inf                      # ignore each vehicle's distance to itself
+  apply(d, 1, min)                    # keep the smallest distance for each vehicle
 }
 ```
 
@@ -69,7 +72,7 @@ knitr::include_graphics("imagery/IMG-101.jpg")   # change the number to show ano
 
 # Reports by box
 
-*Count the reports of combat vehicles in each box. For each sweep, show how many boxes have 1, 2, 3, 4 or more. A platoon has 3 combat vehicles, or 4 where the commander stands with it. A commander who stands apart is a box of 1, and a battery box holds 3 guns. List every 8 December box that does not fit and say what could explain it.*
+*Count the combat vehicles reported in each box. For each day, show how many boxes have 1, 2, 3, 4 or more. A platoon has 3 combat vehicles and a battery box holds 3 guns, so expect 3 in most boxes. A company commander's vehicle has a roof number ending in 01. It can be the fourth vehicle in a platoon's box, or be in a box by itself. When a box has 4, look for the 01. If you cannot find it, what else could explain the extra report? List every 8 December box that does not fit and say what could explain it.*
 
 ```{r}
 # your code
@@ -77,13 +80,13 @@ knitr::include_graphics("imagery/IMG-101.jpg")   # change the number to show ano
 
 # Cleaning rules
 
-*Write each rule in a sentence before you code it, with the distance or test it uses and why you chose that value.*
+*Write each rule in a sentence before you code it, with the distance or test it uses and why you chose that value. Replace each hint in brackets with your rule.*
 
-1. **Unit:**
-2. **Misread roof numbers:**
-3. **Duplicate reports:**
-4. **False alarms:**
-5. **One number on two vehicles:**
+1. **Unit:** [Each frame shows one company or battery. What in the roof numbers tells you which one?]
+2. **Misread roof numbers:** [What should every roof number in a frame have in common? What will you do with one that does not fit?]
+3. **Duplicate reports:** [Could two reports be the same vehicle? How close together is too close for two real vehicles?]
+4. **False alarms:** [Did the analyst report something that is not a vehicle, such as a bush? How would you tell it from a real vehicle under a net?]
+5. **One number on two vehicles:** [Can two vehicles in one frame have the same roof number? If you cannot tell which one was misread, what will you do with the number?]
 
 # Applying the rules
 

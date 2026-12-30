@@ -16,31 +16,6 @@ execute:
   message: false
 ---
 
-<!--
-CARRY FORWARD FROM YOUR EDA (this note does not show on the slides)
-
-Code to paste, in this order:
-  A. EDA section 4  everything that builds clean and cleaning_log   -> chunk carry-cleaning
-  B. EDA section 5  vehicles, frame_table                           -> chunk carry-tables
-  C. EDA section 7  ifv2                                            -> chunk carry-squads
-  D. EDA section 9  followed, and any table it is built from        -> chunk carry-squads
-
-Plots to paste, one per slide marked "FROM EDA":
-  Section 6  deployment on both days
-  Section 7  dismounts per IFV against the line of 5
-  Section 8  spacing on the two days
-  Section 9  dismounts against each predictor
-
-Findings to bring over in your own words:
-  Section 2  the boxes that did not fit, and which ones cleaning settled
-  Section 3  your cleaning rules, with the reason for each distance
-  Section 6  each unit's formation and its change in strength
-  Section 10 data quality, and your open questions after the in-progress review (IPR)
-
-Leave in the EDA: the folder check, glimpse(), the first counts, and any plot you do not talk about.
-New work in this file: every test, interval, model and prediction, and the course of action.
--->
-
 ```{r}
 #| label: setup
 #| include: false
@@ -57,39 +32,45 @@ df <- sightings %>% left_join(frames %>% select(image_id, sweep), by = "image_id
 
 combat <- c("ZTZ-96A", "ZBD-04A", "PLZ-07", "UNKNOWN ARMOR")
 
+# For each vehicle, find the distance in meters to the closest other vehicle.
+# e and n are the eastings and northings (grid_e and grid_n).
+# Use group_by(image_id) first. Each picture is a different unit or a different day, so a vehicle
+# should be compared only with the other vehicles in its own picture.
 nn_dist <- function(e, n) {
-  d <- as.matrix(dist(cbind(e, n)))
-  diag(d) <- Inf
-  apply(d, 1, min)
+  d <- as.matrix(dist(cbind(e, n)))   # distance between every pair of vehicles
+  diag(d) <- Inf                      # ignore each vehicle's distance to itself
+  apply(d, 1, min)                    # keep the smallest distance for each vehicle
 }
 ```
 
 ```{r}
 #| label: carry-cleaning
 #| include: false
-# A. PASTE FROM EDA SECTION 4: all the code that builds clean and cleaning_log, plus any earlier code it uses
+# PASTE FROM EDA SECTION 4 (Applying the rules): all the code that builds clean and cleaning_log, plus any earlier code it uses
 
 ```
 
 ```{r}
 #| label: carry-tables
 #| include: false
-# B. PASTE FROM EDA SECTION 5: vehicles, frame_table
+# PASTE FROM EDA SECTION 5 (The vehicle table and the frame table): the code that builds vehicles and frame_table
 
 ```
 
 ```{r}
 #| label: carry-squads
 #| include: false
-# C. PASTE FROM EDA SECTION 7: ifv2 (one row per IFV counted on 10 December)
+# PASTE FROM EDA SECTION 7 (composition): the code that builds ifv2, one row per IFV counted on 10 December
 
-# D. PASTE FROM EDA SECTION 9: followed, and any table it is built from (one row per IFV seen on both days)
+# PASTE FROM EDA SECTION 9 (survivability): the code that builds followed, one row per IFV seen on both days
 
 ```
 
 ## Carry-forward check (delete this slide before you brief)
 
-*Every row should read TRUE, and the row counts should match your EDA.*
+*Paste your EDA code into the three chunks above this slide, then render. Every row should read TRUE, and the row counts should match your EDA.*
+
+*On the slides that follow, FROM EDA tells you which section to paste from. NEW marks work you have not done yet.*
 
 ```{r}
 #| echo: false
@@ -108,7 +89,7 @@ tibble(object  = needed,
 
 ## The collection and its quality
 
-*FROM EDA sections 2, 3 and 10. Reports received, removed and kept. The boxes that did not fit and what cleaning settled. How far the commander can trust the table. A frame from the imagery folder can show what you mean: `![](imagery/IMG-201.jpg)`.*
+*FROM EDA sections 2, 3 and 10, in your own words. Reports received, removed and kept. The boxes that did not fit and what cleaning settled. How far the commander can trust the table, and any question still open after your in-progress review (IPR). A frame from the imagery folder can show what you mean: `![](imagery/IMG-201.jpg)`.*
 
 ```{r}
 # start from cleaning_log
@@ -116,7 +97,7 @@ tibble(object  = needed,
 
 ## The brigade on both days
 
-*FROM EDA section 6: the deployment plot. Add each unit's strength on the two days and its formation.*
+*PASTE FROM EDA section 6: the deployment plot. Add each unit's strength on the two days and its formation.*
 
 ```{r}
 # paste the deployment plot; uses frames and frame_table
@@ -124,7 +105,7 @@ tibble(object  = needed,
 
 ## Composition (PIR 1)
 
-*FROM EDA section 7: the plot of dismounts per IFV against the line of 5. Describe its shape in one sentence.*
+*PASTE FROM EDA section 7: the plot of dismounts per IFV against the line of 5. Describe its shape in one sentence.*
 
 ```{r}
 # paste the plot; uses ifv2
@@ -150,7 +131,7 @@ tibble(object  = needed,
 
 ## Disposition (PIR 2)
 
-*FROM EDA section 8: the side-by-side plot of vehicle spacing. Compare center and spread.*
+*PASTE FROM EDA section 8: the side-by-side plot of vehicle spacing. Compare center and spread.*
 
 ```{r}
 # paste the plot; uses vehicles
@@ -168,7 +149,7 @@ tibble(object  = needed,
 
 ## Survivability (PIR 3)
 
-*FROM EDA section 9: dismounts against each predictor. Say how many IFVs you followed and what happened to the rest.*
+*PASTE FROM EDA section 9: the plots of dismounts against each predictor. Say how many IFVs you followed and what happened to the rest.*
 
 ```{r}
 # paste the plot; uses followed
@@ -224,7 +205,7 @@ tibble(object  = needed,
 
 ## Backup: cleaning rules and code
 
-*FROM EDA section 3: each rule in one sentence, with the reason for its distance. The code below fills in from chunk carry-cleaning.*
+*PASTE FROM EDA section 3: each rule in one sentence, with the reason for its distance. The code below fills in from chunk carry-cleaning.*
 
 ```{r}
 #| ref.label: carry-cleaning
