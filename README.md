@@ -30,6 +30,15 @@ the numbers in another, so check that you have the right one.
 **The folders above** hold the same data files, for viewing in the browser. You can ignore them unless your instructor gives you
 R code that reads from them.
 
+## Get the two starter files
+
+1. The starter files are the same for every pack. Download [eda.qmd](https://github.com/usma-stats/dust_veil/releases/download/v1/eda.qmd) and [project.qmd](https://github.com/usma-stats/dust_veil/releases/download/v1/project.qmd).
+2. Move both into your extracted pack folder, next to `sightings.csv`. They read the tables and pictures from that folder, so they
+   will not run from anywhere else.
+3. Look through the `imagery` folder before you write any code. See how many frames you have from each day and what is in them.
+4. Open `eda.qmd` in RStudio and work through it first. When it is done, open `project.qmd`. It lists what to carry over from your
+   EDA and has a slide for each part of the briefing.
+
 ## The project
 
 You are the intelligence officer of a task force. You have two drone sweeps over an enemy brigade, flown two days apart, and

@@ -1,0 +1,232 @@
+---
+title: "Operation Dust Veil"
+subtitle: "14 CA-BDE: composition, disposition and survivability"
+author: "CDT Name, CDT Name, CDT Name (Section X, Group Y)"
+date: today
+format:
+  revealjs:
+    embed-resources: true
+    code-fold: true
+    slide-number: true
+    smaller: true
+    scrollable: true
+execute:
+  echo: true
+  warning: false
+  message: false
+---
+
+<!--
+CARRY FORWARD FROM YOUR EDA (this note does not show on the slides)
+
+Code to paste, in this order:
+  A. EDA section 4  everything that builds clean and cleaning_log   -> chunk carry-cleaning
+  B. EDA section 5  vehicles, frame_table                           -> chunk carry-tables
+  C. EDA section 7  ifv2                                            -> chunk carry-squads
+  D. EDA section 9  followed, and any table it is built from        -> chunk carry-squads
+
+Plots to paste, one per slide marked "FROM EDA":
+  Section 6  deployment on both days
+  Section 7  dismounts per IFV against the line of 5
+  Section 8  spacing on the two days
+  Section 9  dismounts against each predictor
+
+Findings to bring over in your own words:
+  Section 2  the boxes that did not fit, and which ones cleaning settled
+  Section 3  your cleaning rules, with the reason for each distance
+  Section 6  each unit's formation and its change in strength
+  Section 10 data quality, and your open questions after the in-progress review (IPR)
+
+Leave in the EDA: the folder check, glimpse(), the first counts, and any plot you do not talk about.
+New work in this file: every test, interval, model and prediction, and the course of action.
+-->
+
+```{r}
+#| label: setup
+#| include: false
+library(tidyverse)
+
+# Save this file in your extracted pack folder, next to sightings.csv and the imagery folder.
+if (!file.exists("sightings.csv")) stop("sightings.csv is not here. Extract the zip, then save this file inside the extracted pack folder.")
+
+frames    <- read_csv("frames.csv")
+sightings <- read_csv("sightings.csv",
+                      col_types = cols(bumper_read = col_character()))  # read roof numbers as text
+
+df <- sightings %>% left_join(frames %>% select(image_id, sweep), by = "image_id")   # the raw table: keep it for raw vs cleaned
+
+combat <- c("ZTZ-96A", "ZBD-04A", "PLZ-07", "UNKNOWN ARMOR")
+
+nn_dist <- function(e, n) {
+  d <- as.matrix(dist(cbind(e, n)))
+  diag(d) <- Inf
+  apply(d, 1, min)
+}
+```
+
+```{r}
+#| label: carry-cleaning
+#| include: false
+# A. PASTE FROM EDA SECTION 4: all the code that builds clean and cleaning_log, plus any earlier code it uses
+
+```
+
+```{r}
+#| label: carry-tables
+#| include: false
+# B. PASTE FROM EDA SECTION 5: vehicles, frame_table
+
+```
+
+```{r}
+#| label: carry-squads
+#| include: false
+# C. PASTE FROM EDA SECTION 7: ifv2 (one row per IFV counted on 10 December)
+
+# D. PASTE FROM EDA SECTION 9: followed, and any table it is built from (one row per IFV seen on both days)
+
+```
+
+## Carry-forward check (delete this slide before you brief)
+
+*Every row should read TRUE, and the row counts should match your EDA.*
+
+```{r}
+#| echo: false
+needed <- c("clean", "cleaning_log", "vehicles", "frame_table", "ifv2", "followed")
+tibble(object  = needed,
+       carried = map_lgl(needed, exists),
+       rows    = map_int(needed, \(x) if (exists(x)) nrow(get(x)) else NA_integer_)) %>%
+  knitr::kable()
+```
+
+## Introduction
+
+- The situation, in two or three sentences
+- The commander's three PIR
+- The collection we worked from
+
+## The collection and its quality
+
+*FROM EDA sections 2, 3 and 10. Reports received, removed and kept. The boxes that did not fit and what cleaning settled. How far the commander can trust the table. A frame from the imagery folder can show what you mean: `![](imagery/IMG-201.jpg)`.*
+
+```{r}
+# start from cleaning_log
+```
+
+## The brigade on both days
+
+*FROM EDA section 6: the deployment plot. Add each unit's strength on the two days and its formation.*
+
+```{r}
+# paste the deployment plot; uses frames and frame_table
+```
+
+## Composition (PIR 1)
+
+*FROM EDA section 7: the plot of dismounts per IFV against the line of 5. Describe its shape in one sentence.*
+
+```{r}
+# paste the plot; uses ifv2
+```
+
+## Composition (PIR 1): the test
+
+*NEW. State the hypotheses, then run the one-sided test. A one-sided `t.test` gives a one-sided interval, so run it again two-sided for the 95% confidence interval. Give that interval in soldiers per IFV and as total infantry left.*
+
+```{r}
+# uses ifv2$dismounts
+```
+
+## Composition (PIR 1): does it hold up?
+
+*NEW. Resample the mean 5,000 times to show why the t-test works here. Compare the six company means. Then put raw, cleaned and corrected results in one table.*
+
+```{r}
+# raw: df$dismounts    cleaned: ifv2$dismounts    corrected: use the squads with a dismounts_qc recount
+```
+
+**For the commander:**
+
+## Disposition (PIR 2)
+
+*FROM EDA section 8: the side-by-side plot of vehicle spacing. Compare center and spread.*
+
+```{r}
+# paste the plot; uses vehicles
+```
+
+## Disposition (PIR 2): the tests
+
+*NEW. State the hypotheses and why they are two-sided. Run Welch's test on the vehicles and the paired test on the 12 units. Give the change in meters with its interval, and say which p-value you would brief.*
+
+```{r}
+# Welch: vehicles, one row per vehicle    paired: frame_table, one row per unit per day
+```
+
+**For the commander:**
+
+## Survivability (PIR 3)
+
+*FROM EDA section 9: dismounts against each predictor. Say how many IFVs you followed and what happened to the rest.*
+
+```{r}
+# paste the plot; uses followed
+```
+
+## Survivability (PIR 3): the model
+
+*NEW. Plot the predictors against each other first. Fit each predictor alone, then all three together. Report each coefficient in soldiers with its interval, R², adjusted R² and the F-test. Name the predictor that shows only in the full model and explain why.*
+
+```{r}
+# uses followed: dismounts from 10 December; spacing, dug_in and dist from 8 December
+```
+
+## Survivability (PIR 3): checking the model
+
+*NEW. Residual plot, VIF, and one sentence on whether the model is a fair summary.*
+
+```{r}
+# your code
+```
+
+## Survivability (PIR 3): predictions and the second strike
+
+*NEW. The two IFVs from the brief with 95% prediction intervals. Then rank the six mechanized companies as they sit on 10 December, holding dist at a value inside your data.*
+
+```{r}
+# predictions: your model    ranking: your model with the sweep 2 IFVs in vehicles
+```
+
+**For the commander:**
+
+## Further inquiry
+
+*NEW. The line of inquiry you chose from the brief and what it showed.*
+
+```{r}
+# your code
+```
+
+## Key takeaways
+
+- **PIR 1:** (one sentence, with the number and its uncertainty)
+- **PIR 2:**
+- **PIR 3:**
+
+## Course of action
+
+- **We judge:** COA _, with the ICD 203 term _____
+- **Results that bear on the choice:**
+- **Results that would look the same under both:**
+- **Why not the term above or below:**
+- **What it means for the task force:**
+
+## Backup: cleaning rules and code
+
+*FROM EDA section 3: each rule in one sentence, with the reason for its distance. The code below fills in from chunk carry-cleaning.*
+
+```{r}
+#| ref.label: carry-cleaning
+#| eval: false
+```

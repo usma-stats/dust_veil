@@ -1,0 +1,138 @@
+---
+title: "Operation Dust Veil: Exploratory Data Analysis"
+subtitle: "MA206 AY27-2"
+author: "CDT Name, CDT Name, CDT Name (Section X, Group Y)"
+date: today
+format:
+  html:
+    embed-resources: true
+    code-fold: true
+    toc: true
+    number-sections: true
+execute:
+  warning: false
+  message: false
+---
+
+```{r}
+#| label: setup
+library(tidyverse)
+
+# Save this file in your extracted pack folder, next to sightings.csv and the imagery folder.
+if (!file.exists("sightings.csv")) stop("sightings.csv is not here. Extract the zip, then save this file inside the extracted pack folder.")
+
+frames    <- read_csv("frames.csv")
+sightings <- read_csv("sightings.csv",
+                      col_types = cols(bumper_read = col_character()))  # read roof numbers as text
+
+df <- sightings %>% left_join(frames %>% select(image_id, sweep), by = "image_id")
+
+combat <- c("ZTZ-96A", "ZBD-04A", "PLZ-07", "UNKNOWN ARMOR")
+
+# Distance from each point to its nearest neighbor, in meters. Use it inside one frame at a time.
+nn_dist <- function(e, n) {
+  d <- as.matrix(dist(cbind(e, n)))
+  diag(d) <- Inf
+  apply(d, 1, min)
+}
+```
+
+# The collection
+
+*Before you run any code, open the `imagery` folder and look through it. How many frames are there from each day? Which frames also have `_zoom_` pictures, and why only those? Open a frame from each day and both situation templates in the `sittemp` folder, and write down what you notice.*
+
+*Then check the folder against the tables. Is there a picture for every row of `frames.csv`? How many reports are there, of which types, on each day?*
+
+```{r}
+cat(readLines("PACK.txt"), sep = "\n")   # your pack sheet
+
+pictures <- tibble(file = list.files("imagery")) %>%
+  mutate(image_id = str_sub(file, 1, 7),
+         kind     = if_else(str_detect(file, "_zoom_"), "zoom", "frame"))
+pictures %>% count(image_id, kind) %>%
+  pivot_wider(names_from = kind, values_from = n, values_fill = 0) %>%
+  print(n = 24)
+```
+
+```{r}
+glimpse(df)
+df %>% count(sweep, reported_type)
+```
+
+*Pick one frame from each day. Find a vehicle in the picture, then find its row in the table by its box, vehicle type and roof number.*
+
+```{r}
+#| label: fig-frame
+#| fig-cap: "IMG-101, 8 December."
+knitr::include_graphics("imagery/IMG-101.jpg")   # change the number to show another frame
+```
+
+# Reports by box
+
+*Count the reports of combat vehicles in each box. For each sweep, show how many boxes have 1, 2, 3, 4 or more. A platoon has 3 combat vehicles, or 4 where the commander stands with it. A commander who stands apart is a box of 1, and a battery box holds 3 guns. List every 8 December box that does not fit and say what could explain it.*
+
+```{r}
+# your code
+```
+
+# Cleaning rules
+
+*Write each rule in a sentence before you code it, with the distance or test it uses and why you chose that value.*
+
+1. **Unit:**
+2. **Misread roof numbers:**
+3. **Duplicate reports:**
+4. **False alarms:**
+5. **One number on two vehicles:**
+
+# Applying the rules
+
+*Apply the rules and keep a log of every correction: what was removed, what was blanked and what was kept. Check a few corrections against their zoom chips. Then count the boxes again and say what the cleaning settled.*
+
+```{r}
+# your code: build `clean` (one row per report you keep) and `cleaning_log`
+```
+
+# The vehicle table and the frame table
+
+*One row per combat vehicle, with its spacing to the nearest vehicle in the same frame, its distance behind Phase Line COPPER, dug-in status and dismounts. Name those columns `spacing`, `dist`, `dug_in` and `dismounts`, and add the `unit`. One row per frame, with its unit, formation, strength, support and mean spacing.*
+
+```{r}
+# your code: build `vehicles` and `frame_table`
+```
+
+# Formations and strength
+
+*Name each frame's formation. Compare each unit's strength on the two days. Plot the frame centers to show the brigade's deployment on each day.*
+
+```{r}
+# your code
+```
+
+# A first look at composition (PIR 1)
+
+*How are the dismounts per IFV on 10 December distributed? Plot them against the commander's line of 5. Describe the shape, center and spread. No test yet.*
+
+```{r}
+# your code: build `ifv2` (one row per IFV counted on 10 December; keep `unit`, `dismounts` and `dismounts_qc`), then plot it
+```
+
+# A first look at disposition (PIR 2)
+
+*Plot nearest-neighbor spacing for the two sweeps. Compare shape, center and spread, overall and unit by unit.*
+
+```{r}
+# your code
+```
+
+# A first look at survivability (PIR 3)
+
+*Join the 8 December and 10 December IFVs on roof number. How many could you follow, and why not the rest? Plot dismounts against spacing, dug in and distance behind COPPER.*
+
+```{r}
+# your code: build `followed` (one row per IFV seen on both days: `dismounts` from 10 December, `spacing`, `dug_in` and `dist` from 8 December), then plot it
+```
+
+# Data quality and open questions
+
+*What would you tell the commander about the reliability of this collection? What questions do you want answered before the in-progress review (IPR)?*
